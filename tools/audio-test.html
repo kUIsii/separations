@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>套色 · 声音测试</title>
+    <style>
+      :root {
+        --bg: #1d2228;
+        --panel: #252b33;
+        --line: #3a434e;
+        --text: #f0e6d2;
+        --muted: #9aa7b5;
+        --fog: #8fa9bf;
+        --cream: #ecd9a8;
+        --sage: #9cae8e;
+        --vermilion: #c8553d;
+        --ink: #c9c4bb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 28px 20px 48px;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.6 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      }
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+      }
+      .sub {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      section {
+        margin-bottom: 14px;
+        padding: 14px 16px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      h2 {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: #2d343d;
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      }
+      button:hover:not(:disabled) {
+        background: #36404b;
+        border-color: #5a6675;
+      }
+      button:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      button.primary {
+        background: var(--vermilion);
+        border-color: var(--vermilion);
+        color: #fff8ef;
+        font-weight: 600;
+      }
+      button.primary:hover:not(:disabled) {
+        background: #d6634a;
+        border-color: #d6634a;
+      }
+      button.on {
+        background: #3d4c5c;
+        border-color: var(--cream);
+        color: var(--cream);
+      }
+      button[data-color="雾蓝"]::before,
+      button[data-color="奶油"]::before,
+      button[data-color="鼠尾草"]::before,
+      button[data-color="朱砂"]::before,
+      button[data-color="墨"]::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 7px;
+        border-radius: 50%;
+        vertical-align: 1px;
+      }
+      button[data-color="雾蓝"]::before { background: var(--fog); }
+      button[data-color="奶油"]::before { background: var(--cream); }
+      button[data-color="鼠尾草"]::before { background: var(--sage); }
+      button[data-color="朱砂"]::before { background: var(--vermilion); }
+      button[data-color="墨"]::before { background: var(--ink); }
+      #log {
+        margin: 0 0 14px;
+        padding: 10px 12px;
+        border: 1px solid #6d3a30;
+        border-radius: 8px;
+        background: #33231f;
+        color: #f3c4b6;
+        font: 12px/1.5 Consolas, monospace;
+        white-space: pre-wrap;
+        display: none;
+      }
+      #state {
+        margin: 0;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #171b20;
+        color: #cbd5df;
+        font: 12px/1.65 Consolas, "Cascadia Mono", monospace;
+        white-space: pre-wrap;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>套色 · 声音测试</h1>
+      <p class="sub">纯 Web Audio 程序化环境声，无外部音频文件。先点「启用声音」（需要用户手势）。</p>
+
+      <pre id="log" role="alert"></pre>
+
+      <section>
+        <h2>总控</h2>
+        <div class="row">
+          <button id="enableBtn" class="primary" data-needs-audio disabled>启用声音</button>
+          <button id="muteBtn" data-needs-audio disabled>静音</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>画作声景</h2>
+        <div class="row" id="plateRow">
+          <button data-plate="plate1" data-needs-audio disabled>plate1 · 海边市集</button>
+          <button data-plate="plate2" data-needs-audio disabled>plate2 · 山间邮局</button>
+          <button data-plate="plate3" data-needs-audio disabled>plate3 · 夜航电车</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>聚焦印版声层（其余层压低）</h2>
+        <div class="row" id="focusRow">
+          <button id="focusAll" data-needs-audio disabled>全混音</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>点缀音效 trigger()</h2>
+        <div class="row">
+          <button data-sfx="stamp" data-needs-audio disabled>盖印 stamp</button>
+          <button data-sfx="snap" data-needs-audio disabled>归位 snap</button>
+          <button data-sfx="whoosh" data-needs-audio disabled>翻页 whoosh</button>
+        </div>
+      </section>
+
+      <pre id="state">正在加载 ../js/audio.js …</pre>
+    </main>
+
+    <script>
+      (function () {
+        var logEl = document.getElementById("log");
+        function showError(message) {
+          logEl.style.display = "block";
+          logEl.textContent += (logEl.textContent ? "\n" : "") + message;
+        }
+        window.__audioErrors = [];
+        window.addEventListener("error", function (event) {
+          var msg = "错误: " + (event.message || (event.target && event.target.src) || "资源加载失败");
+          window.__audioErrors.push(msg);
+          showError(msg);
+        });
+        window.addEventListener("unhandledrejection", function (event) {
+          var msg = "未处理异常: " + ((event.reason && event.reason.message) || event.reason);
+          window.__audioErrors.push(msg);
+          showError(msg);
+        });
+        window.__showAudioError = showError;
+      })();
+    </script>
+
+    <script type="module">
+      import { createAudioEngine, PLATE_INFO, PLATE_IDS } from "../js/audio.js";
+
+      const engine = createAudioEngine();
+      window.__audio = engine;
+
+      const logEl = document.getElementById("log");
+      const stateEl = document.getElementById("state");
+      const enableBtn = document.getElementById("enableBtn");
+      const muteBtn = document.getElementById("muteBtn");
+      const focusRow = document.getElementById("focusRow");
+      const focusAll = document.getElementById("focusAll");
+      const plateButtons = Array.from(document.querySelectorAll("[data-plate]"));
+      const sfxButtons = Array.from(document.querySelectorAll("[data-sfx]"));
+
+      document.querySelectorAll("[data-needs-audio]").forEach((btn) => {
+        btn.disabled = false;
+      });
+
+      let focusButtons = [];
+
+      function layerLabel(layer) {
+        return `${layer.color} · ${layer.name}`;
+      }
+
+      function rebuildFocusButtons() {
+        focusButtons.forEach((btn) => btn.remove());
+        focusButtons = [];
+        const plate = engine.getState().plate;
+        PLATE_INFO[plate].layers.forEach((layer, index) => {
+          const btn = document.createElement("button");
+          btn.dataset.focus = String(index);
+          btn.dataset.color = layer.color;
+          btn.textContent = `${index} ${layerLabel(layer)}`;
+          btn.addEventListener("click", () => {
+            engine.setFocus(index);
+            render();
+          });
+          focusRow.appendChild(btn);
+          focusButtons.push(btn);
+        });
+        render();
+      }
+
+      async function toggleEnable() {
+        const s = engine.getState();
+        if (s.phase === "running" || s.phase === "starting") {
+          const ok = await engine.stop();
+          if (!ok) logEl.textContent = "";
+        } else {
+          try {
+            const ok = await engine.start();
+            if (!ok) logEl.textContent = "";
+          } catch (err) {
+            window.__showAudioError("start() 失败：" + (err && err.message ? err.message : err));
+          }
+        }
+        render();
+      }
+
+      enableBtn.addEventListener("click", toggleEnable);
+
+      muteBtn.addEventListener("click", () => {
+        engine.setMuted(!engine.getState().muted);
+        render();
+      });
+
+      plateButtons.forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ok = await engine.setPlate(btn.dataset.plate);
+          if (!ok) window.__showAudioError("setPlate(" + btn.dataset.plate + ") 返回 false");
+          rebuildFocusButtons();
+        });
+      });
+
+      focusAll.addEventListener("click", () => {
+        engine.setFocus(null);
+        render();
+      });
+
+      sfxButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ok = engine.trigger(btn.dataset.sfx);
+          if (!ok) {
+            window.__showAudioError("trigger('" + btn.dataset.sfx + "') 返回 false（需先启用且未静音）");
+          }
+          render();
+        });
+      });
+
+      function render() {
+        const s = engine.getState();
+        const info = PLATE_INFO[s.plate];
+
+        enableBtn.textContent =
+          s.phase === "running" || s.phase === "starting" ? "暂停声音" : s.phase === "stopping" ? "正在暂停…" : "启用声音";
+        muteBtn.textContent = s.muted ? "取消静音" : "静音";
+        muteBtn.classList.toggle("on", s.muted);
+
+        plateButtons.forEach((btn) => {
+          btn.classList.toggle("on", btn.dataset.plate === s.plate);
+        });
+        focusAll.classList.toggle("on", s.focus === null);
+        focusButtons.forEach((btn) => {
+          btn.classList.toggle("on", Number(btn.dataset.focus) === s.focus);
+        });
+
+        const focusText =
+          s.focus === null ? "全混音" : `${s.focus} · ${layerLabel(info.layers[s.focus])}`;
+        const lines = [
+          `phase: ${s.phase}    ctx: ${s.contextState}    supported: ${s.supported}`,
+          `plate: ${s.plate} (${s.title})    layers: ${s.layerCount}    focus: ${focusText}`,
+          `muted: ${s.muted}    masterGain: ${s.masterGain} / ${s.masterVolume}    sceneActive: ${s.sceneActive}    sfx: ${s.activeSfx}`,
+          "",
+          ...s.layers.map(
+            (l) =>
+              `[${l.index}] ${l.color.padEnd(3, "　")} ${l.name.padEnd(8, "　")} pan ${String(l.pan).padStart(5)}  target ${l.targetGain}  gain ${l.gain}`
+          ),
+        ];
+        stateEl.textContent = lines.join("\n");
+      }
+
+      rebuildFocusButtons();
+      setInterval(render, 250);
+      window.__audioReady = true;
+    </script>
+    <script>
+      setTimeout(function () {
+        if (!window.__audioReady && window.__showAudioError) {
+          window.__showAudioError("模块 ../js/audio.js 在 2 秒内未就绪（请通过 HTTP 服务打开本页，而非 file://）。");
+        }
+      }, 2000);
+    </script>
+  </body>
+</html>

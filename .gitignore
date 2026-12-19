@@ -1,0 +1,5 @@
+tools/_test_layers/
+tools/__pycache__/
+assets/plates/raw/
+*.pyc
+.DS_Store

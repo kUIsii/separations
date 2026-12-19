@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>套色 · 自托管字体测试</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+  :root {
+    --paper: #f3ecdd;
+    --ink: #253038;
+    --blue: #5d7d93;
+    --red: #b5462f;
+    --sage: #8a9a7b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 48px 56px 64px;
+    max-width: 1080px;
+    margin-inline: auto;
+  }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 34px; }
+  .kicker {
+    font-family: 'Azeret Mono', monospace;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--red);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 44px;
+    line-height: 1.2;
+    margin: 0 0 10px;
+    letter-spacing: .04em;
+  }
+  .sub {
+    font-family: 'EB Garamond', 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--blue);
+    margin: 0;
+  }
+  section { margin: 0 0 30px; }
+  .label {
+    font-family: 'Azeret Mono', monospace;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 8px;
+  }
+  .zh-400 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.85;
+    margin: 0;
+  }
+  .zh-700 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.7;
+    margin: 0;
+  }
+  .zh-small {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #44515a;
+    margin: 8px 0 0;
+  }
+  .en-400 {
+    font-family: 'EB Garamond', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: 27px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .en-italic {
+    font-family: 'EB Garamond', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 27px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .en-500 {
+    font-family: 'EB Garamond', 'Noto Serif SC', serif;
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .mono-400, .mono-500 {
+    font-family: 'Azeret Mono', 'Noto Serif SC', monospace;
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 0;
+  }
+  .mono-400 { font-weight: 400; }
+  .mono-500 { font-weight: 500; letter-spacing: .04em; }
+  .mixed {
+    font-family: 'EB Garamond', 'Noto Serif SC', serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.8;
+    margin: 0;
+  }
+  .rule { height: 1px; background: #cbbfa9; margin: 26px 0; border: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .chip {
+    font-family: 'Azeret Mono', 'Noto Serif SC', monospace;
+    font-size: 12px;
+    padding: 5px 10px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: #f8f3e8;
+  }
+  .chip.red { color: var(--red); border-color: var(--red); }
+  .chip.blue { color: var(--blue); border-color: var(--blue); }
+  .chip.sage { color: #5f7352; border-color: var(--sage); }
+  footer {
+    margin-top: 40px;
+    border-top: 2px solid var(--ink);
+    padding-top: 14px;
+    font-family: 'Azeret Mono', 'Noto Serif SC', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #4b5861;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <p class="kicker">SPECIMEN · LOCAL FONTS · NO NETWORK</p>
+    <h1>套色 · 自托管字体样张</h1>
+    <p class="sub">Noto Serif SC · EB Garamond · Azeret Mono — served from ../assets/fonts.css</p>
+  </header>
+
+  <section>
+    <p class="label">Noto Serif SC 400 — 中文正文</p>
+    <p class="zh-400">套色拆版错位朱砂鼠尾草渡轮电车邮局</p>
+    <p class="zh-small">午后山坡上的海边小镇市集——奶油黄与鼠尾草绿概括的树叶，朱砂色的水果、花束和陶罐；雾霾蓝的海湾上有一艘奶油黄的小渡轮，石阶小路蜿蜒向下。（GB2312 一级 3755 字 + 二级 3008 字）</p>
+  </section>
+
+  <section>
+    <p class="label">Noto Serif SC 700 — 中文标题</p>
+    <p class="zh-700">一版一色，套印成画：靛蓝、赭石、镂版、镌刻与釉彩</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <p class="label">EB Garamond 400 normal — Latin serif</p>
+    <p class="en-400">The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow! 0123456789 “Quotes” — dash… 50% &amp; #4.</p>
+  </section>
+
+  <section>
+    <p class="label">EB Garamond 400 italic — Italic</p>
+    <p class="en-italic">Couleur sur couleur — a quiet afternoon by the harbour, printed in four colours, 1926.</p>
+  </section>
+
+  <section>
+    <p class="label">EB Garamond 500 normal — Medium</p>
+    <p class="en-500">Cream, sage, cinnabar, and misty blue: a small ferry crosses the bay at noon.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <p class="label">Azeret Mono 400 — 标注等宽</p>
+    <p class="mono-400">PLATE 01 / 4-COLOR LITHOGRAPH · 2026-12-19 · SPECIMEN 0123456789</p>
+  </section>
+
+  <section>
+    <p class="label">Azeret Mono 500 — Medium</p>
+    <p class="mono-500">CMYK → RGB? 100% · #B5462F · 套色拆版错位朱砂鼠尾草渡轮电车邮局</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <p class="label">Mixed stack: 'EB Garamond', 'Noto Serif SC', serif</p>
+    <p class="mixed">“Couleur sur couleur” —— 套色拆版：一版一色，错位则成画。A small ferry crosses the bay, 1926.</p>
+    <div class="chips">
+      <span class="chip red">朱砂 CINNABAR #B5462F</span>
+      <span class="chip blue">雾霾蓝 MISTY BLUE #5D7D93</span>
+      <span class="chip sage">鼠尾草绿 SAGE #8A9A7B</span>
+      <span class="chip">奶油黄 CREAM #F3ECDD</span>
+    </div>
+  </section>
+
+  <footer>
+    Local @font-face only · Noto Serif SC 400/700 (17 chunks each) · EB Garamond 400 / 400 italic / 500 · Azeret Mono 400/500<br>
+    If every line above renders in its intended face, offline self-hosted fonts are working.
+  </footer>
+</body>
+</html>
