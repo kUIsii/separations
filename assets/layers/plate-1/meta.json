@@ -105,7 +105,7 @@
       5,
       11
     ],
-    "opacity": 0.2,
+    "opacity": 0.32,
     "padding": 0,
     "note": "shadow-<i>.png 与 ink-<i>.png 同尺寸不留边；向下向右偏移，边缘投影会被画布裁掉。"
   },

@@ -67,7 +67,7 @@ COVERAGE_THRESHOLD = 128
 # 投影基础参数（按 max(H, W) / 1024 放大）
 SHADOW_BLUR_BASE = 5.0
 SHADOW_OFFSET_BASE = (2, 5)  # (dx, dy) 向右下
-SHADOW_OPACITY = 0.20
+SHADOW_OPACITY = 0.32
 
 # 默认 5 块印版的固定语义类别与叠放顺序（ink-0 最底 → ink-4 最顶）
 # 与网页 js/main.js 的 KIND_ORDER（cream→sage→haze→vermilion→ink）保持一致
