@@ -7,10 +7,10 @@
         [--out assets/layers/<slug>] [--inks 5] [--paper "#F2EEE4"] \
         [--min-area N] [--seed 0]
 
-默认 5 版 = 固定五类语义印版（meta.inks 固定顺序，web 按 index 升序叠版）：
+默认 5 版 = 固定五类语义印版（meta.inks 固定顺序 = 网页叠版顺序 ink-0 最底 → ink-4 最顶）：
     index 0  name=奶油黄  kind=cream      （黄 / 亮光）
-    index 1  name=雾蓝    kind=haze       （中等蓝 / 青蓝）
-    index 2  name=鼠尾草  kind=sage       （绿）
+    index 1  name=鼠尾草  kind=sage       （绿）
+    index 2  name=雾蓝    kind=haze       （中等蓝 / 青蓝）
     index 3  name=朱砂    kind=vermilion  （红 / 橙红）
     index 4  name=靛墨    kind=ink        （深色 / 墨 / 深蓝黑）
 分色流程：先按色相/明度/彩度为五类各选种子并保留红色小簇，再在 CIELAB 做受约束硬 EM；
@@ -70,10 +70,11 @@ SHADOW_OFFSET_BASE = (2, 5)  # (dx, dy) 向右下
 SHADOW_OPACITY = 0.20
 
 # 默认 5 块印版的固定语义类别与叠放顺序（ink-0 最底 → ink-4 最顶）
+# 与网页 js/main.js 的 KIND_ORDER（cream→sage→haze→vermilion→ink）保持一致
 CANONICAL_INKS = (
     ("cream", "奶油黄"),      # 黄 / 亮光
-    ("haze", "雾蓝"),         # 中等蓝 / 青蓝
     ("sage", "鼠尾草"),       # 绿
+    ("haze", "雾蓝"),         # 中等蓝 / 青蓝
     ("vermilion", "朱砂"),    # 红 / 橙红
     ("ink", "靛墨"),          # 深色 / 墨 / 深蓝黑
 )
@@ -82,11 +83,11 @@ SEMANTIC_EM_ITERS = 12
 SEMANTIC_SEED_MIN = 20       # 语义种子少于该数量时用兜底色
 SEMANTIC_FALLBACK_LAB = np.array(
     [
-        [85.0, -2.0, 32.0],   # cream
-        [62.0, -7.0, -8.0],   # haze
-        [60.0, -10.0, 14.0],  # sage
-        [55.0, 42.0, 32.0],   # vermilion
-        [26.0, -4.0, -3.0],   # ink
+        [85.0, -2.0, 32.0],   # 0 cream
+        [60.0, -10.0, 14.0],  # 1 sage
+        [62.0, -7.0, -8.0],   # 2 haze
+        [55.0, 42.0, 32.0],   # 3 vermilion
+        [26.0, -4.0, -3.0],   # 4 ink
     ],
     dtype=np.float32,
 )
@@ -430,11 +431,11 @@ def _seed_semantic_centers(samples: np.ndarray, paper_lab: np.ndarray) -> tuple[
     dP = np.linalg.norm(samples - paper_lab[None, :], axis=1)
     not_paper = dP > PAPER_TOL
     masks = (
-        not_paper & (h >= 62.0) & (h < 102.0) & (b >= 12.0) & (L >= 62.0) & (C >= 12.0),      # 奶油黄
-        not_paper & (h >= 168.0) & (h < 265.0) & (C >= 4.0) & (L >= 30.0) & (L <= 88.0),      # 雾蓝
-        not_paper & (h >= 100.0) & (h < 175.0) & (a <= -2.0) & (C >= 5.0) & (L >= 28.0) & (L <= 82.0),  # 鼠尾草
-        not_paper & ((h < 52.0) | (h >= 340.0)) & (a >= 10.0) & (C >= 18.0) & (L >= 28.0) & (L <= 82.0),  # 朱砂
-        L <= 36.0,                                                                             # 靛墨
+        not_paper & (h >= 62.0) & (h < 102.0) & (b >= 12.0) & (L >= 62.0) & (C >= 12.0),      # 0 奶油黄
+        not_paper & (h >= 100.0) & (h < 175.0) & (a <= -2.0) & (C >= 5.0) & (L >= 28.0) & (L <= 82.0),  # 1 鼠尾草
+        not_paper & (h >= 168.0) & (h < 265.0) & (C >= 4.0) & (L >= 30.0) & (L <= 88.0),      # 2 雾蓝
+        not_paper & ((h < 52.0) | (h >= 340.0)) & (a >= 10.0) & (C >= 18.0) & (L >= 28.0) & (L <= 82.0),  # 3 朱砂
+        L <= 36.0,                                                                             # 4 靛墨
     )
     centers = SEMANTIC_FALLBACK_LAB.copy()
     counts: list[int] = []
@@ -1023,7 +1024,7 @@ def main(argv=None) -> int:
         "stack_order": (
             "ink-0 最底，index 越大越在上；按 index 升序叠在纸色上。"
             + (
-                "五类固定顺序：奶油黄(cream)→雾蓝(haze)→鼠尾草(sage)→朱砂(vermilion)→靛墨(ink)。"
+                "五类固定顺序：奶油黄(cream)→鼠尾草(sage)→雾蓝(haze)→朱砂(vermilion)→靛墨(ink)。"
                 if result.get("separation") == "semantic-5"
                 else ""
             )

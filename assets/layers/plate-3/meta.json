@@ -16,28 +16,13 @@
         202,
         144
       ],
-      "coverage": 0.035,
-      "pixels": 143440,
+      "coverage": 0.0351,
+      "pixels": 143652,
       "file": "ink-0.png",
       "shadow": "shadow-0.png"
     },
     {
       "index": 1,
-      "name": "雾蓝",
-      "kind": "haze",
-      "hex": "#336077",
-      "rgb": [
-        51,
-        96,
-        119
-      ],
-      "coverage": 0.5564,
-      "pixels": 2277289,
-      "file": "ink-1.png",
-      "shadow": "shadow-1.png"
-    },
-    {
-      "index": 2,
       "name": "鼠尾草",
       "kind": "sage",
       "hex": "#728576",
@@ -46,8 +31,23 @@
         133,
         118
       ],
-      "coverage": 0.0929,
-      "pixels": 380218,
+      "coverage": 0.0948,
+      "pixels": 387886,
+      "file": "ink-1.png",
+      "shadow": "shadow-1.png"
+    },
+    {
+      "index": 2,
+      "name": "雾蓝",
+      "kind": "haze",
+      "hex": "#336077",
+      "rgb": [
+        51,
+        96,
+        119
+      ],
+      "coverage": 0.5545,
+      "pixels": 2269392,
       "file": "ink-2.png",
       "shadow": "shadow-2.png"
     },
@@ -62,7 +62,7 @@
         62
       ],
       "coverage": 0.0025,
-      "pixels": 10271,
+      "pixels": 10273,
       "file": "ink-3.png",
       "shadow": "shadow-3.png"
     },
@@ -76,14 +76,14 @@
         42,
         61
       ],
-      "coverage": 0.3561,
-      "pixels": 1457401,
+      "coverage": 0.3565,
+      "pixels": 1459191,
       "file": "ink-4.png",
       "shadow": "shadow-4.png"
     }
   ],
   "separation": "semantic-5",
-  "stack_order": "ink-0 最底，index 越大越在上；按 index 升序叠在纸色上。五类固定顺序：奶油黄(cream)→雾蓝(haze)→鼠尾草(sage)→朱砂(vermilion)→靛墨(ink)。",
+  "stack_order": "ink-0 最底，index 越大越在上；按 index 升序叠在纸色上。五类固定顺序：奶油黄(cream)→鼠尾草(sage)→雾蓝(haze)→朱砂(vermilion)→靛墨(ink)。",
   "coverage_threshold": 128,
   "coverage_note": "coverage = alpha>=128 的像素数 / 总像素数；软边有序叠印会使下层在边界处保持不透明，故各版覆盖率之和可大于 1；alpha 全为 0 的像素露出纸底",
   "min_area": {
@@ -93,11 +93,11 @@
   "min_area_note": "默认自动只清油墨标签（阈值≈H*W/16000，12-160px）；纸色留白不清理以保护小字和纸面纹理；手动 --min-area 时所有标签统一阈值",
   "source": "plate-3.jpg",
   "fidelity": {
-    "delta_e_2000_mean": 4.43,
-    "delta_e_2000_p95": 11.95,
-    "delta_e_76_mean": 6.05,
-    "rmse_rgb": 16.64,
-    "psnr_db": 23.71
+    "delta_e_2000_mean": 4.45,
+    "delta_e_2000_p95": 12.01,
+    "delta_e_76_mean": 6.07,
+    "rmse_rgb": 16.82,
+    "psnr_db": 23.62
   },
   "shadow_style": {
     "blur_px": 11.41,
@@ -116,12 +116,12 @@
       "name": "奶油黄"
     },
     {
-      "kind": "haze",
-      "name": "雾蓝"
-    },
-    {
       "kind": "sage",
       "name": "鼠尾草"
+    },
+    {
+      "kind": "haze",
+      "name": "雾蓝"
     },
     {
       "kind": "vermilion",
