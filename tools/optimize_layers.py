@@ -2,7 +2,7 @@
 """把 separate.py 输出的全尺寸印版压缩成网页用尺寸（默认墨版 960×1280、投影 288×384、预览 900×1200）。
 
 用法：
-    python tools/optimize_layers.py            # 处理 assets/layers/plate-1..3
+    python tools/optimize_layers.py            # 处理 assets/layers/plate-1..6
     python tools/optimize_layers.py --ink-width 960 --shadow-width 288
 
 说明：separate.py 直接输出原始分辨率（1752×2336 的 RGBA 贴图每张约 16 MB 显存）；
@@ -42,7 +42,7 @@ def main():
     ap.add_argument("--ink-width", type=int, default=960)
     ap.add_argument("--shadow-width", type=int, default=288)
     ap.add_argument("--preview-width", type=int, default=900)
-    ap.add_argument("--slugs", nargs="*", default=["plate-1", "plate-2", "plate-3"])
+    ap.add_argument("--slugs", nargs="*", default=[f"plate-{i}" for i in range(1, 7)])
     args = ap.parse_args()
 
     for slug in args.slugs:

@@ -16,7 +16,7 @@
  *   0 奶油 / 1 鼠尾草 / 2 雾蓝 / 3 朱砂 / 4 墨
  */
 
-export const PLATE_IDS = Object.freeze(['plate1', 'plate2', 'plate3']);
+export const PLATE_IDS = Object.freeze(['plate1', 'plate2', 'plate3', 'plate4', 'plate5', 'plate6']);
 export const SFX_NAMES = Object.freeze(['stamp', 'snap', 'whoosh']);
 
 /** 各画作的声层元数据（inkIndex 对应 layers 数组下标） */
@@ -161,6 +161,147 @@ export const PLATE_INFO = Object.freeze({
       }),
     ]),
   }),
+
+  plate4: Object.freeze({
+    slug: 'plate4',
+    title: '湖畔书屋',
+    layers: Object.freeze([
+      Object.freeze({
+        id: 'pages',
+        name: '纸页与木椅',
+        color: '奶油',
+        level: 0.24,
+        pan: 0.26,
+        description: '室内低噪上，短促的高频纸页摩擦声，间或一声木椅轻响，间隔不规则。',
+      }),
+      Object.freeze({
+        id: 'reeds',
+        name: '荷叶与芦苇',
+        color: '鼠尾草',
+        level: 0.26,
+        pan: -0.3,
+        description: '带通白噪的阵发沙沙，像风掀起荷叶与芦苇，底层留一层叶隙底噪。',
+      }),
+      Object.freeze({
+        id: 'lake',
+        name: '湖面水声',
+        color: '雾蓝',
+        level: 0.32,
+        pan: -0.1,
+        description: '低通粉噪的缓慢起伏，叠一层极轻的水光碎响，随很慢的 LFO 呼吸。',
+      }),
+      Object.freeze({
+        id: 'heron',
+        name: '白鹭与水响',
+        color: '朱砂',
+        level: 0.24,
+        pan: 0.18,
+        description: '偶尔一声短促的鸟鸣，间或水花轻溅，中间留很长的安静。',
+      }),
+      Object.freeze({
+        id: 'dock',
+        name: '旧栈桥',
+        color: '墨',
+        level: 0.26,
+        pan: 0.0,
+        description: '低频木头底噪打底，脚步踩过旧桥板的闷响，偶一声木头吱呀。',
+      }),
+    ]),
+  }),
+
+  plate5: Object.freeze({
+    slug: 'plate5',
+    title: '雪后山村',
+    layers: Object.freeze([
+      Object.freeze({
+        id: 'hearth',
+        name: '炉火与木柴',
+        color: '奶油',
+        level: 0.26,
+        pan: 0.24,
+        description: '低通棕噪的炉火呼呼，偶一声木柴塌落与极轻的噼啪。',
+      }),
+      Object.freeze({
+        id: 'pines',
+        name: '松枝落雪',
+        color: '鼠尾草',
+        level: 0.22,
+        pan: -0.28,
+        description: '细碎的高频颗粒落下声，像雪从松枝上抖落，散而无律。',
+      }),
+      Object.freeze({
+        id: 'snowwind',
+        name: '雪原的风',
+        color: '雾蓝',
+        level: 0.34,
+        pan: -0.12,
+        description: '宽频低通的旷野风声，起伏很大，尾端带一点空气的呜声。',
+      }),
+      Object.freeze({
+        id: 'bell',
+        name: '钟楼钟声',
+        color: '朱砂',
+        level: 0.28,
+        pan: 0.14,
+        description: '低沉泛音列加长衰减的钟声，两响一组，敲完留很长的余韵。',
+      }),
+      Object.freeze({
+        id: 'sleigh',
+        name: '雪橇与脚步',
+        color: '墨',
+        level: 0.26,
+        pan: 0.0,
+        description: '雪被踩实的闷响与木橇板的吱呀，节奏疏，落点少。',
+      }),
+    ]),
+  }),
+
+  plate6: Object.freeze({
+    slug: 'plate6',
+    title: '黄昏麦田',
+    layers: Object.freeze([
+      Object.freeze({
+        id: 'wheat',
+        name: '麦浪沙沙',
+        color: '奶油',
+        level: 0.28,
+        pan: 0.22,
+        description: '高频带通白噪连成一片，像风推着麦穗从一垄走到下一垄。',
+      }),
+      Object.freeze({
+        id: 'windmill',
+        name: '风车吱呀',
+        color: '鼠尾草',
+        level: 0.24,
+        pan: -0.26,
+        description: '缓慢的木头吱声，间或叶片扫过空气的一声轻呼。',
+      }),
+      Object.freeze({
+        id: 'wind',
+        name: '旷野长风',
+        color: '雾蓝',
+        level: 0.32,
+        pan: -0.1,
+        description: '低频宽风从远处推来，起伏很大，中间留白。',
+      }),
+      Object.freeze({
+        id: 'roosting-birds',
+        name: '归鸟',
+        color: '朱砂',
+        level: 0.24,
+        pan: 0.16,
+        description: '三两声短促的鸟鸣与拍翅，随暮色渐远，密度很低。',
+      }),
+      Object.freeze({
+        id: 'barn',
+        name: '谷仓木门',
+        color: '墨',
+        level: 0.26,
+        pan: 0.0,
+        description: '低频暮色底噪上，谷仓木门偶尔的一声吱呀与闷响。',
+      }),
+    ]),
+  }),
 });
 
 const DEFAULT_LAYER_COUNT = 5;
@@ -189,6 +330,9 @@ function normalizeSlug(slug) {
   if (s === '1' || s === 'plate1' || s === 'plate-1' || s === 'plate_1') return 'plate1';
   if (s === '2' || s === 'plate2' || s === 'plate-2' || s === 'plate_2') return 'plate2';
   if (s === '3' || s === 'plate3' || s === 'plate-3' || s === 'plate_3') return 'plate3';
+  if (s === '4' || s === 'plate4' || s === 'plate-4' || s === 'plate_4') return 'plate4';
+  if (s === '5' || s === 'plate5' || s === 'plate-5' || s === 'plate_5') return 'plate5';
+  if (s === '6' || s === 'plate6' || s === 'plate-6' || s === 'plate_6') return 'plate6';
   return null;
 }
 
@@ -1273,11 +1417,842 @@ export function createAudioEngine() {
     mk.lfo(0.05, 0.04, g3.gain);
   }
 
+  // ───────────────────────── 04–06 追加音色构件 ─────────────────────────
+
+  /** 纸页摩擦：极短的高频擦响，成组出现 */
+  function playPaperRustle(tracker, dest, when, strength = 1) {
+    const t = Math.max(when, ctx.currentTime + 0.005);
+    playNoiseBurst(tracker, dest, {
+      color: 'white',
+      filterType: 'bandpass',
+      freq: 3800 + Math.random() * 2000,
+      q: 0.7,
+      gain: 0.026 * strength,
+      attack: 0.012,
+      decay: 0.09 + Math.random() * 0.07,
+      when: t,
+      lowpass: 9000,
+    });
+    playNoiseBurst(tracker, dest, {
+      color: 'white',
+      filterType: 'highpass',
+      freq: 5200,
+      q: 0.6,
+      gain: 0.016 * strength,
+      attack: 0.008,
+      decay: 0.06 + Math.random() * 0.05,
+      when: t + 0.018,
+    });
+  }
+
+  /**
+   * 木头吱呀：窄带共振的噪声，频率一路下滑。
+   * steps 段越多越像一段木料在磨，段数少则更像单声门轴。
+   */
+  function playWoodCreak(tracker, dest, when, opts = {}) {
+    const {
+      freq = 620,
+      endFreq = 300,
+      gain = 0.035,
+      attack = 0.05,
+      decay = 0.7,
+      steps = 3,
+      q = 7,
+      color = 'brown',
+    } = opts;
+    const t = Math.max(when, ctx.currentTime + 0.005);
+    const stepDur = Math.max(0.06, decay / Math.max(1, steps));
+    for (let i = 0; i < steps; i++) {
+      const f0 = freq + (endFreq - freq) * (i / steps);
+      const f1 = freq + (endFreq - freq) * ((i + 1) / steps);
+      const amp = gain * (0.5 + 0.5 * Math.sin((i / steps) * Math.PI));
+      playNoiseBurst(tracker, dest, {
+        color,
+        filterType: 'bandpass',
+        freq: Math.max(60, f0),
+        q,
+        gain: amp,
+        attack: Math.min(attack, stepDur * 0.6),
+        decay: stepDur * 1.15,
+        when: t + i * stepDur * 0.9,
+        endFreq: Math.max(60, f1),
+      });
+    }
+  }
+
+  /** 雪被踩实：一小簇高频颗粒 */
+  function playSnowCrunch(tracker, dest, when, strength = 1) {
+    const t = Math.max(when, ctx.currentTime + 0.005);
+    const grains = 3 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < grains; i++) {
+      playNoiseBurst(tracker, dest, {
+        color: 'white',
+        filterType: 'bandpass',
+        freq: 2400 + Math.random() * 2600,
+        q: 0.8,
+        gain: (0.018 + Math.random() * 0.014) * strength,
+        attack: 0.004,
+        decay: 0.04 + Math.random() * 0.05,
+        when: t + i * (0.016 + Math.random() * 0.03),
+      });
+    }
+  }
+
+  /** 钟楼钟声：比夜航电车的钟更闷、更长、敲得更稀 */
+  function playVillageBell(tracker, dest, when, strength = 1) {
+    const t = Math.max(when, ctx.currentTime + 0.005);
+    const partials = [
+      [146.83, 0.052, 7.2],
+      [220.0, 0.028, 5.4],
+      [293.66, 0.013, 3.8],
+      [392.0, 0.005, 2.4],
+    ];
+    for (const [freq, gain, decay] of partials) {
+      playTone(tracker, dest, {
+        freq,
+        gain: gain * strength,
+        attack: 0.03,
+        decay,
+        when: t,
+        lowpass: 520,
+        type: 'sine',
+      });
+    }
+  }
+
+  /** 白鹭的哑叫：一声粗糙的下行滑音 */
+  function playHeronCall(tracker, dest, when, strength = 1) {
+    const t = Math.max(when, ctx.currentTime + 0.005);
+    const dur = 0.24 + Math.random() * 0.1;
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(880, t);
+    osc.frequency.exponentialRampToValueAtTime(410, t + dur);
+
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(1500, t);
+    bp.frequency.exponentialRampToValueAtTime(680, t + dur);
+    bp.Q.value = 1.5;
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(EPS, t);
+    g.gain.linearRampToValueAtTime(0.03 * strength, t + 0.014);
+    g.gain.exponentialRampToValueAtTime(EPS, t + dur);
+
+    osc.connect(bp);
+    bp.connect(g);
+    g.connect(dest);
+
+    const stopAt = t + dur + 0.04;
+    osc.start(t);
+    osc.stop(stopAt);
+    ephemeral(tracker, [osc], [bp, g], osc);
+  }
+
+  /** 水花轻溅 */
+  function playWaterSplash(tracker, dest, when, strength = 1) {
+    const t = Math.max(when, ctx.currentTime + 0.005);
+    playNoiseBurst(tracker, dest, {
+      color: 'white',
+      filterType: 'bandpass',
+      freq: 900,
+      q: 0.7,
+      gain: 0.028 * strength,
+      attack: 0.008,
+      decay: 0.2,
+      when: t,
+      endFreq: 2200,
+    });
+    playNoiseBurst(tracker, dest, {
+      color: 'pink',
+      filterType: 'bandpass',
+      freq: 480,
+      q: 0.9,
+      gain: 0.015 * strength,
+      attack: 0.012,
+      decay: 0.3,
+      when: t + 0.02,
+    });
+  }
+
+  /** 炉火噼啪：几粒极短的爆响 */
+  function playFireCrackle(tracker, dest, when, strength = 1) {
+    const t = Math.max(when, ctx.currentTime + 0.005);
+    const n = 1 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < n; i++) {
+      playNoiseBurst(tracker, dest, {
+        color: 'white',
+        filterType: 'bandpass',
+        freq: 1700 + Math.random() * 2400,
+        q: 1.6,
+        gain: (0.014 + Math.random() * 0.01) * strength,
+        attack: 0.003,
+        decay: 0.018 + Math.random() * 0.028,
+        when: t + i * (0.03 + Math.random() * 0.06),
+      });
+    }
+  }
+
+  /** 松枝上的雪抖落：一粒高频颗粒 */
+  function playSnowTick(tracker, dest, when, strength = 1) {
+    playNoiseBurst(tracker, dest, {
+      color: 'white',
+      filterType: 'bandpass',
+      freq: 4600 + Math.random() * 3200,
+      q: 1.1,
+      gain: (0.02 + Math.random() * 0.014) * strength,
+      attack: 0.002,
+      decay: 0.02 + Math.random() * 0.03,
+      when,
+      lowpass: 12000,
+    });
+  }
+
+  /** 归鸟的拍翅：极轻的一串低频扑打 */
+  function playWingFlap(tracker, dest, when, strength = 1) {
+    const t = Math.max(when, ctx.currentTime + 0.005);
+    const beats = 3 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < beats; i++) {
+      playNoiseBurst(tracker, dest, {
+        color: 'pink',
+        filterType: 'bandpass',
+        freq: 170 + Math.random() * 130,
+        q: 1.2,
+        gain: (0.014 + Math.random() * 0.009) * strength,
+        attack: 0.012,
+        decay: 0.085,
+        when: t + i * (0.13 + Math.random() * 0.05),
+      });
+    }
+  }
+
+  // ───────────────────────── plate4 湖畔书屋 ─────────────────────────
+
+  function buildP4Pages({ scene, layer, dest, mk }) {
+    // 屋里的空气：低通粉噪，很轻
+    const room = mk.noiseSource('pink', { rate: 0.55 });
+    const lp = mk.filter('lowpass', 420, 0.6);
+    const roomGain = mk.gain(0.075);
+    room.connect(lp);
+    lp.connect(roomGain);
+    roomGain.connect(dest);
+    mk.lfo(0.05, 0.018, roomGain.gain);
+
+    layer.state.pageAt = ctx.currentTime + 2.4 + Math.random() * 3;
+    layer.state.chairAt = ctx.currentTime + 7 + Math.random() * 6;
+    return {
+      tick(now, until) {
+        if (layer.state.pageAt <= until) {
+          const t = Math.max(layer.state.pageAt, now + 0.04);
+          const pages = 2 + Math.floor(Math.random() * 4);
+          for (let i = 0; i < pages; i++) {
+            playPaperRustle(scene, dest, t + i * (0.09 + Math.random() * 0.09), 0.8 + Math.random() * 0.5);
+          }
+          layer.state.pageAt = t + 5 + Math.random() * 7;
+        }
+        if (layer.state.chairAt <= until) {
+          const t = Math.max(layer.state.chairAt, now + 0.05);
+          // 木椅：一记闷响，带一小段空腔吱呀
+          playThump(scene, dest, { when: t, freq: 210, endFreq: 120, gain: 0.028, attack: 0.004, decay: 0.13 });
+          playWoodCreak(scene, dest, t + 0.09, {
+            freq: 470, endFreq: 330, gain: 0.022, attack: 0.03, decay: 0.4, steps: 2, q: 7,
+          });
+          layer.state.chairAt = t + 9 + Math.random() * 11;
+        }
+      },
+    };
+  }
+
+  function buildP4Reeds({ scene, layer, dest, mk }) {
+    // 叶隙底噪：比海边的树叶更低、更宽
+    const bed = mk.noiseSource('white', { rate: 0.5 });
+    const bp = mk.filter('bandpass', 980, 0.7);
+    const bedGain = mk.gain(0.026);
+    bed.connect(bp);
+    bp.connect(bedGain);
+    bedGain.connect(dest);
+    mk.lfo(0.09, 0.01, bedGain.gain);
+    mk.lfo(0.06, 120, bp.frequency);
+
+    const sway = mk.noiseSource('pink', { rate: 0.45 });
+    const lp = mk.filter('lowpass', 320, 0.6);
+    const swayGain = mk.gain(0.05);
+    sway.connect(lp);
+    lp.connect(swayGain);
+    swayGain.connect(dest);
+    mk.lfo(0.043, 0.02, swayGain.gain);
+
+    layer.state.gustAt = ctx.currentTime + 1.6 + Math.random() * 2;
+    return {
+      tick(now, until) {
+        if (layer.state.gustAt > until) return;
+        const t = Math.max(layer.state.gustAt, now + 0.04);
+        const blades = 2 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < blades; i++) {
+          playNoiseBurst(scene, dest, {
+            color: 'white',
+            filterType: 'bandpass',
+            freq: 700 + Math.random() * 900,
+            q: 0.8,
+            gain: 0.05 + Math.random() * 0.04,
+            attack: 0.09 + Math.random() * 0.08,
+            decay: 0.4 + Math.random() * 0.45,
+            when: t + i * (0.3 + Math.random() * 0.35),
+          });
+        }
+        layer.state.gustAt = t + 1.6 + Math.random() * 2.6;
+      },
+    };
+  }
+
+  function buildP4Lake({ scene, layer, dest, mk }) {
+    // 湖面：很慢的起伏，周期比海浪长得多
+    const body = mk.noiseSource('pink', { rate: 0.6 });
+    const lp = mk.filter('lowpass', 330, 0.7);
+    const swell = mk.gain(0.42);
+    body.connect(lp);
+    lp.connect(swell);
+    swell.connect(dest);
+    mk.lfo(0.037, 0.16, swell.gain);
+    mk.lfo(0.024, 90, lp.frequency);
+
+    const air = mk.noiseSource('brown', { rate: 0.8 });
+    const lp2 = mk.filter('lowpass', 180, 0.6);
+    const airGain = mk.gain(0.16);
+    air.connect(lp2);
+    lp2.connect(airGain);
+    airGain.connect(dest);
+    mk.lfo(0.031, 0.05, airGain.gain);
+
+    layer.state.glintAt = ctx.currentTime + 2 + Math.random() * 2.4;
+    return {
+      tick(now, until) {
+        if (layer.state.glintAt > until) return;
+        const t = Math.max(layer.state.glintAt, now + 0.04);
+        const n = 1 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < n; i++) {
+          playNoiseBurst(scene, dest, {
+            color: 'white',
+            filterType: 'bandpass',
+            freq: 2400 + Math.random() * 2200,
+            q: 1.3,
+            gain: 0.014 + Math.random() * 0.012,
+            attack: 0.006,
+            decay: 0.09 + Math.random() * 0.1,
+            when: t + i * (0.13 + Math.random() * 0.2),
+          });
+        }
+        layer.state.glintAt = t + 2.4 + Math.random() * 3.4;
+      },
+    };
+  }
+
+  function buildP4Heron({ scene, layer, dest, mk }) {
+    // 湖边的空气，保证聚焦这一层时不是全静
+    const air = mk.noiseSource('brown', { rate: 0.7 });
+    const lp = mk.filter('lowpass', 200, 0.6);
+    const airGain = mk.gain(0.075);
+    air.connect(lp);
+    lp.connect(airGain);
+    airGain.connect(dest);
+    mk.lfo(0.045, 0.025, airGain.gain);
+
+    layer.state.callAt = ctx.currentTime + 5.5 + Math.random() * 6;
+    layer.state.splashAt = ctx.currentTime + 12 + Math.random() * 8;
+    return {
+      tick(now, until) {
+        if (layer.state.callAt <= until) {
+          const t = Math.max(layer.state.callAt, now + 0.05);
+          const calls = Math.random() < 0.35 ? 2 : 1;
+          for (let i = 0; i < calls; i++) {
+            playHeronCall(scene, dest, t + i * (0.38 + Math.random() * 0.22), 0.9 + Math.random() * 0.3);
+          }
+          layer.state.callAt = t + 9 + Math.random() * 13;
+        }
+        if (layer.state.splashAt <= until) {
+          const t = Math.max(layer.state.splashAt, now + 0.05);
+          playWaterSplash(scene, dest, t, 0.8 + Math.random() * 0.4);
+          layer.state.splashAt = t + 11 + Math.random() * 15;
+        }
+      },
+    };
+  }
+
+  function buildP4Dock({ scene, layer, dest, mk }) {
+    // 旧木头的低频底噪
+    const wood = mk.noiseSource('brown', { rate: 0.65 });
+    const lp = mk.filter('lowpass', 220, 0.65);
+    const g1 = mk.gain(0.19);
+    wood.connect(lp);
+    lp.connect(g1);
+    g1.connect(dest);
+    mk.lfo(0.07, 0.045, g1.gain);
+
+    const hollow = mk.noiseSource('pink', { rate: 0.5 });
+    const bp = mk.filter('bandpass', 260, 1.4);
+    const g2 = mk.gain(0.05);
+    hollow.connect(bp);
+    bp.connect(g2);
+    g2.connect(dest);
+    mk.lfo(0.053, 0.018, g2.gain);
+
+    layer.state.stepAt = ctx.currentTime + 3 + Math.random() * 3;
+    layer.state.creakAt = ctx.currentTime + 8 + Math.random() * 6;
+    return {
+      tick(now, until) {
+        if (layer.state.stepAt <= until) {
+          const t = Math.max(layer.state.stepAt, now + 0.04);
+          const steps = 2 + Math.floor(Math.random() * 3);
+          for (let i = 0; i < steps; i++) {
+            const w = t + i * (0.46 + Math.random() * 0.16);
+            playThump(scene, dest, { when: w, freq: 88, endFreq: 52, gain: 0.042, attack: 0.006, decay: 0.19 });
+            playNoiseBurst(scene, dest, {
+              color: 'brown',
+              filterType: 'bandpass',
+              freq: 300,
+              q: 1.0,
+              gain: 0.015,
+              attack: 0.005,
+              decay: 0.12,
+              when: w,
+              lowpass: 900,
+            });
+          }
+          layer.state.stepAt = t + 6.5 + Math.random() * 7;
+        }
+        if (layer.state.creakAt <= until) {
+          const t = Math.max(layer.state.creakAt, now + 0.05);
+          // 桥板空腔的高频吱呀（与雪橇的木擦、谷仓的门轴区分）
+          playWoodCreak(scene, dest, t, {
+            freq: 720, endFreq: 360, gain: 0.033, attack: 0.04, decay: 0.85, steps: 3, q: 8,
+          });
+          layer.state.creakAt = t + 8 + Math.random() * 10;
+        }
+      },
+    };
+  }
+
+  // ───────────────────────── plate5 雪后山村 ─────────────────────────
+
+  function buildP5Hearth({ scene, layer, dest, mk }) {
+    // 炉膛里的呼呼声
+    const fire = mk.noiseSource('brown', { rate: 0.6 });
+    const lp = mk.filter('lowpass', 420, 0.7);
+    const fireGain = mk.gain(0.16);
+    fire.connect(lp);
+    lp.connect(fireGain);
+    fireGain.connect(dest);
+    mk.lfo(0.13, 0.05, fireGain.gain);
+    mk.lfo(0.08, 120, lp.frequency);
+
+    const hiss = mk.noiseSource('white', { rate: 0.45 });
+    const hp = mk.filter('highpass', 900, 0.6);
+    const hissGain = mk.gain(0.014);
+    hiss.connect(hp);
+    hp.connect(hissGain);
+    hissGain.connect(dest);
+    mk.lfo(0.19, 0.006, hissGain.gain);
+
+    layer.state.crackAt = ctx.currentTime + 0.9 + Math.random() * 1.4;
+    layer.state.collapseAt = ctx.currentTime + 9 + Math.random() * 8;
+    return {
+      tick(now, until) {
+        if (layer.state.crackAt <= until) {
+          const t = Math.max(layer.state.crackAt, now + 0.03);
+          playFireCrackle(scene, dest, t, 0.7 + Math.random() * 0.6);
+          layer.state.crackAt = t + 0.35 + Math.random() * 1.1;
+        }
+        if (layer.state.collapseAt <= until) {
+          const t = Math.max(layer.state.collapseAt, now + 0.05);
+          // 一根木柴塌落
+          playThump(scene, dest, { when: t, freq: 130, endFreq: 58, gain: 0.052, attack: 0.005, decay: 0.28 });
+          playNoiseBurst(scene, dest, {
+            color: 'brown',
+            filterType: 'bandpass',
+            freq: 420,
+            q: 0.8,
+            gain: 0.028,
+            attack: 0.008,
+            decay: 0.35,
+            when: t,
+            lowpass: 1400,
+          });
+          for (let i = 0; i < 3; i++) {
+            playFireCrackle(scene, dest, t + 0.08 + i * (0.05 + Math.random() * 0.05), 0.5 + Math.random() * 0.5);
+          }
+          layer.state.collapseAt = t + 12 + Math.random() * 12;
+        }
+      },
+    };
+  }
+
+  function buildP5Pines({ scene, layer, dest, mk }) {
+    // 屋外雪夜的空气
+    const night = mk.noiseSource('pink', { rate: 0.5 });
+    const lp = mk.filter('lowpass', 260, 0.6);
+    const nightGain = mk.gain(0.08);
+    night.connect(lp);
+    lp.connect(nightGain);
+    nightGain.connect(dest);
+    mk.lfo(0.04, 0.02, nightGain.gain);
+
+    layer.state.dropAt = ctx.currentTime + 1.4 + Math.random() * 2;
+    return {
+      tick(now, until) {
+        if (layer.state.dropAt > until) return;
+        const t = Math.max(layer.state.dropAt, now + 0.03);
+        const n = 2 + Math.floor(Math.random() * 5);
+        for (let i = 0; i < n; i++) {
+          playSnowTick(scene, dest, t + i * (0.06 + Math.random() * 0.22), 0.6 + Math.random() * 0.7);
+        }
+        layer.state.dropAt = t + 1.8 + Math.random() * 3.6;
+      },
+    };
+  }
+
+  function buildP5SnowWind({ scene, layer, dest, mk }) {
+    // 旷野的风：低通很宽，起伏比山谷风更大更慢
+    const wind = mk.noiseSource('pink', { rate: 0.55 });
+    const lp = mk.filter('lowpass', 900, 0.6);
+    const g1 = mk.gain(0.34);
+    wind.connect(lp);
+    lp.connect(g1);
+    g1.connect(dest);
+    mk.lfo(0.031, 0.16, g1.gain);
+    mk.lfo(0.017, 260, lp.frequency);
+
+    const low = mk.noiseSource('brown', { rate: 0.85 });
+    const lp2 = mk.filter('lowpass', 200, 0.7);
+    const g2 = mk.gain(0.14);
+    low.connect(lp2);
+    lp2.connect(g2);
+    g2.connect(dest);
+    mk.lfo(0.023, 0.05, g2.gain);
+
+    layer.state.howlAt = ctx.currentTime + 7 + Math.random() * 7;
+    return {
+      tick(now, until) {
+        if (layer.state.howlAt > until) return;
+        const t = Math.max(layer.state.howlAt, now + 0.05);
+        // 风尾端的一缕空气呜声
+        playNoiseBurst(scene, dest, {
+          color: 'pink',
+          filterType: 'bandpass',
+          freq: 620,
+          q: 5.5,
+          gain: 0.026,
+          attack: 0.9,
+          decay: 1.6,
+          when: t,
+          endFreq: 1350,
+        });
+        layer.state.howlAt = t + 14 + Math.random() * 16;
+      },
+    };
+  }
+
+  function buildP5Bell({ scene, layer, dest, mk }) {
+    // 雪原的空旷：一点极低频空气，让钟声有空间感
+    const air = mk.noiseSource('brown', { rate: 0.7 });
+    const lp = mk.filter('lowpass', 150, 0.6);
+    const airGain = mk.gain(0.1);
+    air.connect(lp);
+    lp.connect(airGain);
+    airGain.connect(dest);
+    mk.lfo(0.036, 0.03, airGain.gain);
+
+    layer.state.bellAt = ctx.currentTime + 10 + Math.random() * 10;
+    return {
+      tick(now, until) {
+        if (layer.state.bellAt > until) return;
+        const t = Math.max(layer.state.bellAt, now + 0.05);
+        // 两响一组，敲完留很长的余韵
+        playVillageBell(scene, dest, t, 1);
+        playVillageBell(scene, dest, t + 3.4, 0.76);
+        layer.state.bellAt = t + 34 + Math.random() * 22;
+      },
+    };
+  }
+
+  function buildP5Sleigh({ scene, layer, dest, mk }) {
+    const cold = mk.noiseSource('brown', { rate: 0.7 });
+    const lp = mk.filter('lowpass', 190, 0.6);
+    const g1 = mk.gain(0.15);
+    cold.connect(lp);
+    lp.connect(g1);
+    g1.connect(dest);
+    mk.lfo(0.05, 0.04, g1.gain);
+
+    const drift = mk.noiseSource('pink', { rate: 0.5 });
+    const bp = mk.filter('bandpass', 340, 0.8);
+    const g2 = mk.gain(0.03);
+    drift.connect(bp);
+    bp.connect(g2);
+    g2.connect(dest);
+    mk.lfo(0.07, 0.012, g2.gain);
+
+    layer.state.stepAt = ctx.currentTime + 5 + Math.random() * 5;
+    layer.state.creakAt = ctx.currentTime + 13 + Math.random() * 9;
+    return {
+      tick(now, until) {
+        if (layer.state.stepAt <= until) {
+          const t = Math.max(layer.state.stepAt, now + 0.04);
+          const steps = 2 + Math.floor(Math.random() * 3);
+          for (let i = 0; i < steps; i++) {
+            const w = t + i * (0.55 + Math.random() * 0.2);
+            playSnowCrunch(scene, dest, w, 0.8 + Math.random() * 0.4);
+            playThump(scene, dest, { when: w, freq: 74, endFreq: 46, gain: 0.03, attack: 0.006, decay: 0.15 });
+          }
+          layer.state.stepAt = t + 8 + Math.random() * 9;
+        }
+        if (layer.state.creakAt <= until) {
+          const t = Math.max(layer.state.creakAt, now + 0.05);
+          // 雪橇木橇板：几段短促的木擦声（比栈桥的空腔吱呀更高更干）
+          for (let i = 0; i < 3; i++) {
+            playWoodCreak(scene, dest, t + i * (0.22 + Math.random() * 0.1), {
+              freq: 980 - i * 90,
+              endFreq: 700 - i * 80,
+              gain: 0.024,
+              attack: 0.012,
+              decay: 0.2,
+              steps: 2,
+              q: 9,
+            });
+          }
+          layer.state.creakAt = t + 10 + Math.random() * 13;
+        }
+      },
+    };
+  }
+
+  // ───────────────────────── plate6 黄昏麦田 ─────────────────────────
+
+  function buildP6Wheat({ scene, layer, dest, mk }) {
+    // 麦浪：连成一片的高频沙沙，两条支路错开相位，像一垄走到下一垄
+    const hiss = mk.noiseSource('white', { rate: 0.65 });
+    const bp = mk.filter('bandpass', 3800, 0.6);
+    const g1 = mk.gain(0.06);
+    hiss.connect(bp);
+    bp.connect(g1);
+    g1.connect(dest);
+    mk.lfo(0.075, 0.02, g1.gain);
+    mk.lfo(0.041, 700, bp.frequency);
+
+    const hiss2 = mk.noiseSource('white', { rate: 0.5 });
+    const bp2 = mk.filter('bandpass', 5400, 0.8);
+    const g2 = mk.gain(0.028);
+    hiss2.connect(bp2);
+    bp2.connect(g2);
+    g2.connect(dest);
+    mk.lfo(0.052, 0.012, g2.gain);
+    mk.lfo(0.029, 900, bp2.frequency);
+
+    const low = mk.noiseSource('brown', { rate: 0.85 });
+    const lp = mk.filter('lowpass', 230, 0.6);
+    const g3 = mk.gain(0.1);
+    low.connect(lp);
+    lp.connect(g3);
+    g3.connect(dest);
+    mk.lfo(0.038, 0.03, g3.gain);
+
+    layer.state.swishAt = ctx.currentTime + 3.5 + Math.random() * 3;
+    return {
+      tick(now, until) {
+        if (layer.state.swishAt > until) return;
+        const t = Math.max(layer.state.swishAt, now + 0.05);
+        // 一道风推过去
+        playNoiseBurst(scene, dest, {
+          color: 'white',
+          filterType: 'bandpass',
+          freq: 2600,
+          q: 0.7,
+          gain: 0.022,
+          attack: 0.5,
+          decay: 1.1,
+          when: t,
+          endFreq: 5200,
+        });
+        layer.state.swishAt = t + 7 + Math.random() * 9;
+      },
+    };
+  }
+
+  function buildP6Windmill({ scene, layer, dest, mk }) {
+    // 风车的木梁
+    const beam = mk.noiseSource('brown', { rate: 0.6 });
+    const bp = mk.filter('bandpass', 240, 2.2);
+    const g1 = mk.gain(0.07);
+    beam.connect(bp);
+    bp.connect(g1);
+    g1.connect(dest);
+    mk.lfo(0.043, 0.022, g1.gain);
+    mk.lfo(0.029, 70, bp.frequency);
+
+    const field = mk.noiseSource('pink', { rate: 0.5 });
+    const lp = mk.filter('lowpass', 320, 0.6);
+    const g2 = mk.gain(0.06);
+    field.connect(lp);
+    lp.connect(g2);
+    g2.connect(dest);
+    mk.lfo(0.06, 0.02, g2.gain);
+
+    layer.state.creakAt = ctx.currentTime + 3 + Math.random() * 3;
+    layer.state.whooshAt = ctx.currentTime + 6.5 + Math.random() * 5;
+    return {
+      tick(now, until) {
+        if (layer.state.creakAt <= until) {
+          const t = Math.max(layer.state.creakAt, now + 0.05);
+          // 很慢的一声木梁吱呀
+          playWoodCreak(scene, dest, t, {
+            freq: 380, endFreq: 210, gain: 0.026, attack: 0.07, decay: 1.0, steps: 3, q: 6,
+          });
+          layer.state.creakAt = t + 6.5 + Math.random() * 9;
+        }
+        if (layer.state.whooshAt <= until) {
+          const t = Math.max(layer.state.whooshAt, now + 0.05);
+          // 叶片扫过空气的一声轻呼
+          playNoiseBurst(scene, dest, {
+            color: 'pink',
+            filterType: 'bandpass',
+            freq: 320,
+            q: 0.9,
+            gain: 0.024,
+            attack: 0.42,
+            decay: 0.85,
+            when: t,
+            endFreq: 1250,
+          });
+          layer.state.whooshAt = t + 8 + Math.random() * 7;
+        }
+      },
+    };
+  }
+
+  function buildP6Wind({ scene, layer, dest, mk }) {
+    // 旷野的风：低频宽风，周期很长，中间留白
+    const gust = mk.noiseSource('pink', { rate: 0.5 });
+    const lp = mk.filter('lowpass', 340, 0.6);
+    const g1 = mk.gain(0.2);
+    gust.connect(lp);
+    lp.connect(g1);
+    g1.connect(dest);
+    mk.lfo(0.026, 0.14, g1.gain);
+    mk.lfo(0.015, 110, lp.frequency);
+
+    const low = mk.noiseSource('brown', { rate: 0.9 });
+    const lp2 = mk.filter('lowpass', 130, 0.7);
+    const g2 = mk.gain(0.13);
+    low.connect(lp2);
+    lp2.connect(g2);
+    g2.connect(dest);
+    mk.lfo(0.019, 0.05, g2.gain);
+
+    const hiss = mk.noiseSource('white', { rate: 0.55 });
+    const bp = mk.filter('bandpass', 720, 0.7);
+    const g3 = mk.gain(0.016);
+    hiss.connect(bp);
+    bp.connect(g3);
+    g3.connect(dest);
+    mk.lfo(0.034, 0.01, g3.gain);
+
+    layer.state.swellAt = ctx.currentTime + 5.5 + Math.random() * 6;
+    return {
+      tick(now, until) {
+        if (layer.state.swellAt > until) return;
+        const t = Math.max(layer.state.swellAt, now + 0.05);
+        // 一阵从远处推来的宽风
+        playNoiseBurst(scene, dest, {
+          color: 'pink',
+          filterType: 'lowpass',
+          freq: 180,
+          q: 0.6,
+          gain: 0.065,
+          attack: 2.2,
+          decay: 3.4,
+          when: t,
+          endFreq: 620,
+        });
+        layer.state.swellAt = t + 13 + Math.random() * 12;
+      },
+    };
+  }
+
+  function buildP6Birds({ scene, layer, dest, mk }) {
+    // 黄昏的空气
+    const dusk = mk.noiseSource('pink', { rate: 0.5 });
+    const lp = mk.filter('lowpass', 300, 0.6);
+    const g1 = mk.gain(0.07);
+    dusk.connect(lp);
+    lp.connect(g1);
+    g1.connect(dest);
+    mk.lfo(0.04, 0.018, g1.gain);
+
+    layer.state.callAt = ctx.currentTime + 4 + Math.random() * 4;
+    layer.state.flapAt = ctx.currentTime + 6.5 + Math.random() * 5;
+    return {
+      tick(now, until) {
+        if (layer.state.callAt <= until) {
+          const t = Math.max(layer.state.callAt, now + 0.05);
+          // 高空的一记短促单声（比山间邮局的晨鸟更高、更少、尾巴往下走）
+          const base = 2400 + Math.random() * 520;
+          playChirp(scene, dest, t, base, base * 0.74, base * 0.56, 0.1 + Math.random() * 0.05, 0.024);
+          if (Math.random() < 0.4) {
+            playChirp(scene, dest, t + 0.32 + Math.random() * 0.2, base * 1.05, base * 0.76, base * 0.58, 0.09, 0.018);
+          }
+          layer.state.callAt = t + 8 + Math.random() * 12;
+        }
+        if (layer.state.flapAt <= until) {
+          const t = Math.max(layer.state.flapAt, now + 0.05);
+          // 很轻的一串拍翅
+          playWingFlap(scene, dest, t, 0.5 + Math.random() * 0.3);
+          layer.state.flapAt = t + 9 + Math.random() * 13;
+        }
+      },
+    };
+  }
+
+  function buildP6Barn({ scene, layer, dest, mk }) {
+    // 暮色底噪
+    const dusk = mk.noiseSource('brown', { rate: 0.75 });
+    const lp = mk.filter('lowpass', 170, 0.65);
+    const g1 = mk.gain(0.2);
+    dusk.connect(lp);
+    lp.connect(g1);
+    g1.connect(dest);
+    mk.lfo(0.055, 0.05, g1.gain);
+
+    const hollow = mk.noiseSource('pink', { rate: 0.5 });
+    const bp = mk.filter('bandpass', 180, 1.6);
+    const g2 = mk.gain(0.045);
+    hollow.connect(bp);
+    bp.connect(g2);
+    g2.connect(dest);
+    mk.lfo(0.033, 0.016, g2.gain);
+
+    layer.state.doorAt = ctx.currentTime + 9 + Math.random() * 9;
+    return {
+      tick(now, until) {
+        if (layer.state.doorAt > until) return;
+        const t = Math.max(layer.state.doorAt, now + 0.05);
+        // 谷仓木门：一声低而长的门轴吱呀，末尾一记闷响
+        playWoodCreak(scene, dest, t, {
+          freq: 210, endFreq: 105, gain: 0.038, attack: 0.28, decay: 1.5, steps: 4, q: 7,
+        });
+        playThump(scene, dest, { when: t + 1.35, freq: 96, endFreq: 54, gain: 0.05, attack: 0.006, decay: 0.3 });
+        layer.state.doorAt = t + 13 + Math.random() * 14;
+      },
+    };
+  }
+
   const BUILDERS = {
     // 顺序与 PLATE_INFO 一致：奶油 / 鼠尾草 / 雾蓝 / 朱砂 / 墨
     plate1: [buildP1Chimes, buildP1Leaves, buildP1Tide, buildP1Ferry, buildP1Crowd],
     plate2: [buildP2Birds, buildP2Train, buildP2ValleyWind, buildP2Postmark, buildP2Cabin],
     plate3: [buildP3TramBell, buildP3Crickets, buildP3Rails, buildP3Clock, buildP3River],
+    plate4: [buildP4Pages, buildP4Reeds, buildP4Lake, buildP4Heron, buildP4Dock],
+    plate5: [buildP5Hearth, buildP5Pines, buildP5SnowWind, buildP5Bell, buildP5Sleigh],
+    plate6: [buildP6Wheat, buildP6Windmill, buildP6Wind, buildP6Birds, buildP6Barn],
   };
 
   // ───────────────────────── 场景 / 总线生命周期 ─────────────────────────
@@ -1571,7 +2546,7 @@ export function createAudioEngine() {
 
   /**
    * 切换画作声景。先淡出旧场景，再淡入新场景。
-   * @param {string} slug 'plate1' | 'plate2' | 'plate3'（也接受 '1' 等简写）
+   * @param {string} slug 'plate1' … 'plate6'（也接受 '1' 等简写）
    * @param {number} [count] 生效声层数 1–5，省略时按 5 层
    * @returns {Promise<boolean>}
    */

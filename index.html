@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>套色 SEPARATIONS — 三幅可以拆开重印的复古套色画</title>
-  <meta name="description" content="《套色》是三幅复古装饰插画，也是一台在浏览器里运转的小型印刷机：拆版、单版隔离、错版、重印，每一块印版同时是一层声音。">
+  <title>套色 SEPARATIONS — 六幅可以拆开重印的复古套色画</title>
+  <meta name="description" content="《套色》是六幅复古装饰插画，也是一台在浏览器里运转的小型印刷机：拆版、单版隔离、三种错版、重印，每一块印版同时是一层声音。">
   <meta name="theme-color" content="#F2EEE4">
-  <meta property="og:title" content="套色 SEPARATIONS — 三幅可以拆开重印的复古套色画">
-  <meta property="og:description" content="拆版、单版隔离、错版、重印：三幅复古装饰插画在浏览器里被代码实时叠印，每块印版同时是一层声音。">
+  <meta property="og:title" content="套色 SEPARATIONS — 六幅可以拆开重印的复古套色画">
+  <meta property="og:description" content="拆版、单版隔离、错版三式、重印：六幅复古装饰插画在浏览器里被代码实时叠印，每块印版同时是一层声音。">
   <meta property="og:image" content="https://kuisii.github.io/separations/assets/plates/plate-1.jpg">
   <meta property="og:url" content="https://kuisii.github.io/separations/">
   <meta property="og:type" content="website">
@@ -58,7 +58,7 @@
             <p class="ink-note is-empty" id="inkNote" aria-live="polite"></p>
           </div>
 
-          <p class="stage-hint">点击色块或画面单看一版 · 移动指针看纸面起伏 · <kbd>←</kbd> <kbd>→</kbd> 换画</p>
+          <p class="stage-hint">点击色块或画面单看一版 · 拆版后可拖动单版 · <kbd>←</kbd> <kbd>→</kbd> 换画</p>
         </aside>
 
         <div class="viewer-col">
@@ -101,11 +101,29 @@
               <span class="ctrl-en">SAVE PRINT</span>
             </button>
           </div>
+
+          <div class="mis-panel" id="misPanel" hidden>
+            <div class="mis-row">
+              <span class="mis-label">错版方式</span>
+              <div class="mis-modes" role="group" aria-label="错版方式">
+                <button class="mis-mode" type="button" data-mis-mode="slip" aria-pressed="true">单版走位</button>
+                <button class="mis-mode" type="button" data-mis-mode="skew" aria-pressed="false">整体偏斜</button>
+                <button class="mis-mode" type="button" data-mis-mode="ghost" aria-pressed="false">重影</button>
+              </div>
+              <button class="mis-random" id="btnMisRandom" type="button" title="随机错版（G）">手气版</button>
+            </div>
+            <div class="mis-row">
+              <label class="mis-label" for="misStrength">偏移强度</label>
+              <input type="range" id="misStrength" min="0.4" max="2" step="0.1" value="1" />
+              <output id="misStrengthOut" for="misStrength">1.0×</output>
+              <span class="mis-hint">拆版后可拖动单版 · 双击归位</span>
+            </div>
+          </div>
         </div>
 
         <aside class="stage-folio" aria-hidden="true">
           <span class="folio-vertical">卷一 · 试印本 · VOL. I — PROOF EDITION</span>
-          <span class="folio-num"><span id="folioNum">01</span><span class="folio-slash">/</span>03</span>
+          <span class="folio-num"><span id="folioNum">01</span><span class="folio-slash">/</span><span id="folioTotal">06</span></span>
         </aside>
       </div>
     </section>
@@ -123,11 +141,11 @@
             <p class="pullquote">「先印什么，后印什么，哪里留白，哪里让两色叠在一起——印刷师傅管这个过程叫<em>套色</em>。」</p>
           </div>
           <div class="about-body">
-            <p>《套色》是三幅复古装饰插画，也是一台在浏览器里运转的小印刷机。每幅画都被拆成五块印版：一块版只负责一种油墨，只留下属于它的形状、线条与纹样。叠回去，它是一张完整的画；拆开来，你能看见一座市集是怎样被几种颜色分工建起来的。</p>
+            <p>《套色》是六幅复古装饰插画——海边市集、山间邮局、夜航电车、湖畔书屋、雪后山村、黄昏麦田——也是一台在浏览器里运转的小印刷机。每幅画都被拆成五块印版：一块版只负责一种油墨，只留下属于它的形状、线条与纹样。叠回去，它是一张完整的画；拆开来，你能看见一座市集是怎样被几种颜色分工建起来的。</p>
             <p>分色不是手工描出来的。代码读入成图，按颜色把每个像素归到最近的油墨，清掉噪点与孤岛，再把每一版单独存成一层。网页里没有一张合成好的成品图：你看到的画面，是纸、几块版和它们之间的影子实时叠出来的。</p>
-            <p>所以它可以被拆开、错位，再重新对齐。真实的套印误差通常不超过一毫米，而在这里，你可以把一版推到很远的地方，看看一幅画散开之后还剩下什么。每一块版也同时是一层声音——戴上耳机，打开右上角的环境声。</p>
+            <p>所以它可以被拆开、错位，再重新对齐。真实的套印误差通常不超过一毫米，而在这里，你可以让一块版单独走位、让整套版偏斜、让油墨压出重影，甚至在拆版后亲手把任意一块版拖歪、双击归位。每一块版也同时是一层声音——戴上耳机，打开右上角的环境声。</p>
             <div class="about-facts">
-              <div><span class="fact-k">画面</span><span class="fact-v">3 幅 · 3:4 竖版</span></div>
+              <div><span class="fact-k">画面</span><span class="fact-v">6 幅 · 3:4 竖版</span></div>
               <div><span class="fact-k">印版</span><span class="fact-v">共 <span id="factInkTotal">—</span> 块 · 每块一种油墨</span></div>
               <div><span class="fact-k">合成</span><span class="fact-v">WebGL 实时叠印 · 无成品图</span></div>
               <div><span class="fact-k">声音</span><span class="fact-v">Web Audio 程序化合成</span></div>
@@ -145,23 +163,41 @@
         <div class="plate-index" id="plateIndex"></div>
       </section>
 
-      <section class="cat-block" id="colophon">
+      <section class="cat-block" id="notes">
         <header class="cat-head">
           <span class="cat-no">03</span>
+          <h2>制作手记</h2>
+          <span class="cat-en">NOTES FROM THE PRESS</span>
+        </header>
+        <div class="about-grid notes-grid">
+          <div class="about-lead">
+            <p class="big notes-big">六幅画连起来，是一条走过的路：海、山、城、湖、雪、野。</p>
+          </div>
+          <div class="about-body">
+            <p>前三幅是海边市集、山间邮局与夜航电车，后三幅接着往季节里走：春晨的湖、冬雪的山村、秋暮的麦田，补上一年剩下的三种光。新画不放新招，还是那五块版、同一套雾霾蓝与奶油黄，只是各让一种油墨当主角：04 让雾蓝撑开湖面，05 把靛墨留给松树，06 让奶油黄的麦浪占住大半张纸。</p>
+            <p>每幅画先在纸上定好五种油墨的分工，再照着这份分工去生成、去挑图，最后交给分色工具：颜色按 CIELAB 归到最近的油墨，清掉孤立噪点，给每一版单独留出软边和投影。所以这里的“拆”不是把成品图切成几块，而是从画下笔之前就按五块版去想。</p>
+            <p>错版也是印刷里真实会发生的事：版没卡紧会走位，整套版一起偏是斜，油墨没干透又压了一次就是重影。我们把这三种都留在印台上，还加了一个“手气版”——像师傅随手一放，每一张都不太一样。拆版之后，你甚至可以亲手把一块版拖歪，再双击让它归位。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-block" id="colophon">
+        <header class="cat-head">
+          <span class="cat-no">04</span>
           <h2>印刷记录</h2>
           <span class="cat-en">COLOPHON</span>
         </header>
         <dl class="colophon-grid">
-          <div><dt>作品</dt><dd>《套色》SEPARATIONS — 三幅可拆版重印的复古套色画</dd></div>
+          <div><dt>作品</dt><dd>《套色》SEPARATIONS — 六幅可拆版重印的复古套色画</dd></div>
           <div><dt>媒介</dt><dd>Three.js · WebGL 着色器 · Web Audio · Canvas 2D</dd></div>
-          <div><dt>画面</dt><dd>三幅 3:4 复古装饰插画，AI 辅助绘制；沿用雾霾蓝、奶油黄、鼠尾草绿与朱砂的套色色系</dd></div>
+          <div><dt>画面</dt><dd>六幅 3:4 复古装饰插画，AI 辅助绘制；沿用雾霾蓝、奶油黄、鼠尾草绿与朱砂的套色色系</dd></div>
           <div><dt>分版</dt><dd>CIELAB 色彩聚类自动分色 + 连通域清理，每幅 5 块墨版（奶油黄 / 鼠尾草 / 雾蓝 / 朱砂 / 靛墨），单版带独立投影</dd></div>
           <div><dt>纸张</dt><dd>#F2EEE4 未涂布米白；纸纹、纤维与墨面颗粒由着色器生成</dd></div>
           <div><dt>字体</dt><dd>Noto Serif SC · EB Garamond · Azeret Mono（全部自托管，站点不联网取字）</dd></div>
-          <div><dt>交互</dt><dd>拆版 · 单版隔离 · 错版 · 重印 · 分版环境声 · 导出海报</dd></div>
+          <div><dt>交互</dt><dd>拆版 · 单版隔离 · 错版三式（单版走位 / 整体偏斜 / 重影）· 手气版 · 拖拽单版 · 重印 · 分版环境声 · 导出海报</dd></div>
           <div><dt>初版</dt><dd>2026 年 12 月 · 试印本 · 卷一</dd></div>
         </dl>
-        <p class="colophon-note">* 本作品为个人创意习作；画中地点与邮局均为虚构。导出海报与网页画面均由代码实时叠印，纸面会呼吸，套印偶尔不准。</p>
+        <p class="colophon-note">* 本作品为个人创意习作；画中地点、邮局、书屋、电车与山村均为虚构。导出海报与网页画面均由代码实时叠印，纸面会呼吸，套印偶尔不准。</p>
       </section>
     </section>
   </main>

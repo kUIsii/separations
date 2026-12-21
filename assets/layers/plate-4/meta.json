@@ -1,0 +1,137 @@
+{
+  "slug": "plate-4",
+  "width": 1752,
+  "height": 2336,
+  "paper": "#F2EEE4",
+  "inks_requested": 5,
+  "inks_count": 5,
+  "inks": [
+    {
+      "index": 0,
+      "name": "奶油黄",
+      "kind": "cream",
+      "hex": "#BABC88",
+      "rgb": [
+        186,
+        188,
+        136
+      ],
+      "coverage": 0.2031,
+      "pixels": 831425,
+      "file": "ink-0.png",
+      "shadow": "shadow-0.png"
+    },
+    {
+      "index": 1,
+      "name": "鼠尾草",
+      "kind": "sage",
+      "hex": "#769691",
+      "rgb": [
+        118,
+        150,
+        145
+      ],
+      "coverage": 0.2444,
+      "pixels": 1000243,
+      "file": "ink-1.png",
+      "shadow": "shadow-1.png"
+    },
+    {
+      "index": 2,
+      "name": "雾蓝",
+      "kind": "haze",
+      "hex": "#AFCBCE",
+      "rgb": [
+        175,
+        203,
+        206
+      ],
+      "coverage": 0.3318,
+      "pixels": 1357789,
+      "file": "ink-2.png",
+      "shadow": "shadow-2.png"
+    },
+    {
+      "index": 3,
+      "name": "朱砂",
+      "kind": "vermilion",
+      "hex": "#DF6857",
+      "rgb": [
+        223,
+        104,
+        87
+      ],
+      "coverage": 0.0094,
+      "pixels": 38566,
+      "file": "ink-3.png",
+      "shadow": "shadow-3.png"
+    },
+    {
+      "index": 4,
+      "name": "靛墨",
+      "kind": "ink",
+      "hex": "#2E382E",
+      "rgb": [
+        46,
+        56,
+        46
+      ],
+      "coverage": 0.1103,
+      "pixels": 451462,
+      "file": "ink-4.png",
+      "shadow": "shadow-4.png"
+    }
+  ],
+  "separation": "semantic-5",
+  "stack_order": "ink-0 最底，index 越大越在上；按 index 升序叠在纸色上。五类固定顺序：奶油黄(cream)→鼠尾草(sage)→雾蓝(haze)→朱砂(vermilion)→靛墨(ink)。",
+  "coverage_threshold": 128,
+  "coverage_note": "coverage = alpha>=128 的像素数 / 总像素数；软边有序叠印会使下层在边界处保持不透明，故各版覆盖率之和可大于 1；alpha 全为 0 的像素露出纸底",
+  "min_area": {
+    "paper": 0,
+    "ink": 160
+  },
+  "min_area_note": "默认自动只清油墨标签（阈值≈H*W/16000，12-160px）；纸色留白不清理以保护小字和纸面纹理；手动 --min-area 时所有标签统一阈值",
+  "source": "plate-4.jpg",
+  "fidelity": {
+    "delta_e_2000_mean": 6.67,
+    "delta_e_2000_p95": 14.63,
+    "delta_e_76_mean": 8.35,
+    "rmse_rgb": 22.56,
+    "psnr_db": 21.07
+  },
+  "shadow_style": {
+    "blur_px": 11.41,
+    "offset": [
+      5,
+      11
+    ],
+    "opacity": 0.32,
+    "padding": 0,
+    "note": "shadow-<i>.png 与 ink-<i>.png 同尺寸不留边；向下向右偏移，边缘投影会被画布裁掉。"
+  },
+  "generator": "tools/separate.py",
+  "canonical_inks": [
+    {
+      "kind": "cream",
+      "name": "奶油黄"
+    },
+    {
+      "kind": "sage",
+      "name": "鼠尾草"
+    },
+    {
+      "kind": "haze",
+      "name": "雾蓝"
+    },
+    {
+      "kind": "vermilion",
+      "name": "朱砂"
+    },
+    {
+      "kind": "ink",
+      "name": "靛墨"
+    }
+  ],
+  "paper_tolerance": 12.0,
+  "paper_tolerance_note": "像素与纸色 Lab ΔE76 <= paper_tolerance 且比任何油墨中心更近，才归为纸色留白（不印油墨）"
+}
